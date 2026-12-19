@@ -13,6 +13,8 @@ npm run dev
 
 Create a production build with `npm run build`; run the configured lint check with `npm run lint`. This repository currently has no automated test script.
 
+Live Website: nikinibandara.github.io
+
 ## Main routes
 
 - `/#/`
