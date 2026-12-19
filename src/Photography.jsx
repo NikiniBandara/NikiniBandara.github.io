@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
+import Layout from './Layout';
 import { mountPhotography } from './photographyView.js';
 import './photography.css';
 
@@ -14,5 +15,15 @@ export default function Photography() {
       navigate: slug => navigate(`/hobbies/photography${slug ? `/${slug}` : ''}`),
     });
   }, [collection, navigate]);
-  return <div ref={host} />;
+  const photographyContent = <div ref={host} />;
+
+  if (collection) {
+    return <main className="photo-gallery-main">{photographyContent}</main>;
+  }
+
+  return (
+    <Layout photography parentLink={{ to: '/hobbies', label: 'Hobbies' }}>
+      {photographyContent}
+    </Layout>
+  );
 }

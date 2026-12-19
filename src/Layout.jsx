@@ -5,6 +5,7 @@ import {
   AiOutlinePicture,
   AiOutlineTrophy,
 } from 'react-icons/ai';
+import ContextBackLink from './components/ContextBackLink';
 import './Layout.css';
 
 const items = [
@@ -18,7 +19,7 @@ const items = [
   { path: '/hobbies', label: 'Hobbies', icon: AiOutlinePicture },
 ];
 
-export default function Layout({ title, children, photography = false }) {
+export default function Layout({ title, children, photography = false, parentLink }) {
   return (
     <div className="portfolio-shell">
       <aside className="portfolio-sidebar">
@@ -44,6 +45,13 @@ export default function Layout({ title, children, photography = false }) {
         <div className="sidebar-signature">NIKINI <span>✳</span></div>
       </aside>
       <main className={photography ? 'portfolio-main photo-main' : 'portfolio-main placeholder-main'}>
+        {parentLink && (
+          <ContextBackLink
+            to={parentLink.to}
+            label={parentLink.label}
+            className={photography ? 'context-back-link--photo' : ''}
+          />
+        )}
         {!photography && <h1>{title}</h1>}
         {children}
       </main>

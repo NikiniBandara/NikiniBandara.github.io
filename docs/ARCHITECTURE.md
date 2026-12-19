@@ -4,10 +4,13 @@
 
 - The public application remains at the repository root and is built with React + Vite.
 - `HashRouter` serves GitHub Pages routes without server rewrites.
-- `src/Layout.jsx` and `src/Layout.css` provide the shared shell and responsive four-destination navigation.
-- Page components are in `src/pages/`; reusable visual cards are in `src/components/`.
+- `src/Layout.jsx` and `src/Layout.css` provide the shared shell and responsive four-destination navigation. The Photography collections page uses that shell, with Hobbies active.
+- `src/components/ContextBackLink.jsx` provides explicit parent-route links for nested pages. Immersive Photography collection galleries keep their standalone presentation and use a compact in-gallery return link to the Photography collections page.
+- Page components are in `src/pages/`; reusable visual cards and navigation components are in `src/components/`.
 - Existing public copy and organization examples are separated into `src/data/` for a future content service.
-- Photography keeps its current React route adapter, standalone gallery renderer, collection data, CSS, remote demo image URLs, and inline SVG fallbacks. Only route paths changed.
+- Photography keeps its current React route adapter, standalone gallery renderer, collection data, CSS, remote demo image URLs, and inline SVG fallbacks. Its collection landing page links to Hobbies; collection galleries link back to Photography and retain the full shared navigation shell.
+- Graphics and organization detail pages show a small explicit parent link. Nested `NavLink` matching keeps the Hobbies or Community Service, Clubs & Societies main tab active. Collection galleries use the allowed minimal-navigation exception; users return to the full navigation through the Photography link.
+- No detail routes were added for projects, organization projects/events, or Graphics collections because those pages and records do not exist yet.
 - Existing GitHub Pages Actions workflow and root Vite configuration are unchanged. The workflow builds and deploys on pushes to `main`; this Phase 1 work is on a separate development branch and has not been deployed.
 - `admin/`, `backend/`, and `supabase/` contain planning notes only. `src/services/README.md` documents the intended frontend service boundary.
 

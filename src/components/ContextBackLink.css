@@ -1,0 +1,64 @@
+.context-back-link {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: flex-start;
+  gap: 7px;
+  margin: 0 0 15px;
+  border-radius: 4px;
+  color: #b8a8b5;
+  font-size: 12px;
+  line-height: 1.45;
+  text-decoration: none;
+  transition: color .18s ease;
+}
+
+.context-back-link:hover {
+  color: #efb1c8;
+}
+
+.context-back-link:focus-visible {
+  outline: 2px solid #eab1be;
+  outline-offset: 3px;
+}
+
+.context-back-link__arrow {
+  flex: 0 0 auto;
+  font-size: 16px;
+  line-height: 1.05;
+}
+
+.context-back-link--photo {
+  display: flex;
+  width: 100%;
+  max-width: 1550px;
+  margin: 16px auto 0;
+  padding: 0 clamp(24px, 5vw, 76px);
+}
+
+/* The photography page styles all anchors as inherit, so restore this link's tint. */
+.photo-page .context-back-link {
+  color: #aaa1ac;
+}
+
+.photo-page .context-back-link:hover {
+  color: #eab1be;
+}
+
+.photo-page .context-back-link svg {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 auto;
+}
+
+@media (max-width: 650px) {
+  .context-back-link--photo {
+    margin-top: 13px;
+    padding: 0 19px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .context-back-link {
+    transition: none;
+  }
+}

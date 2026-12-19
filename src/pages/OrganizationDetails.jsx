@@ -1,4 +1,4 @@
-import { Link, Navigate, useParams } from 'react-router-dom';
+import { Navigate, useParams } from 'react-router-dom';
 import Layout from '../Layout';
 import { organizations } from '../data/organizations';
 
@@ -11,7 +11,13 @@ export default function OrganizationDetails() {
   }
 
   return (
-    <Layout title={organization.name}>
+    <Layout
+      title={organization.name}
+      parentLink={{
+        to: '/community-clubs-societies',
+        label: 'Community Service, Clubs & Societies',
+      }}
+    >
       <div className="organization-card__categories" aria-label="Categories">
         {organization.categories.map((category) => (
           <span className="organization-card__tag" key={category}>
@@ -19,11 +25,6 @@ export default function OrganizationDetails() {
           </span>
         ))}
       </div>
-      <p>
-        <Link className="photo-entry" to="/community-clubs-societies">
-          All organizations <span aria-hidden="true">↗</span>
-        </Link>
-      </p>
     </Layout>
   );
 }
