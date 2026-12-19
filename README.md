@@ -1,16 +1,36 @@
-# React + Vite
+# Nikini Bandara — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Public portfolio built with React, Vite, and React Router's `HashRouter`, hosted on GitHub Pages. The public site is accessible without authentication.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Use Node.js 20.19+ or 22.12+ for the current Vite version.
 
-## React Compiler
+```bash
+npm ci
+npm run dev
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Create a production build with `npm run build`; run the configured lint check with `npm run lint`. This repository currently has no automated test script.
 
-## Expanding the ESLint configuration
+## Main routes
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- `/#/`
+- `/#/software-projects`
+- `/#/community-clubs-societies`
+- `/#/hobbies`
+- `/#/hobbies/photography`
+- `/#/hobbies/photography/:collection`
+- `/#/hobbies/graphics`
+
+Old `/#/projects`, `/#/extra`, `/#/photography`, and `/#/graphics` links redirect to the corresponding new locations.
+
+## Project notes
+
+- [Master plan](docs/MASTER_PLAN.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Development progress](docs/DEVELOPMENT_PROGRESS.md)
+- [Phase 1 report](docs/PHASE_01_REPORT.md)
+- [Photography notes](PHOTOGRAPHY-README.md)
+
+Future admin, Worker API, and database code are documented in their planned directories and are not implemented in this phase.

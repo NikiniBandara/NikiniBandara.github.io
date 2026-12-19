@@ -1,0 +1,148 @@
+.hobby-tile {
+  --hobby-accent: #eab1be;
+  position: relative;
+  display: flex;
+  min-height: clamp(240px, 32vw, 390px);
+  align-items: flex-end;
+  overflow: hidden;
+  padding: clamp(22px, 4vw, 38px);
+  border: 1px solid #ffffff20;
+  border-radius: 26px;
+  background: linear-gradient(145deg, #674c5a, #302a35 70%);
+  color: #fbf4f1;
+  isolation: isolate;
+  text-decoration: none;
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.hobby-tile::before,
+.hobby-tile::after {
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  content: '';
+  filter: blur(1px);
+  transition: transform 240ms ease;
+}
+
+.hobby-tile::before {
+  top: -22%;
+  right: -8%;
+  width: 76%;
+  aspect-ratio: 1;
+  background: radial-gradient(circle at 35% 35%, #f5d8d3c9, #d69aac40 58%, transparent 72%);
+}
+
+.hobby-tile::after {
+  right: 8%;
+  bottom: -37%;
+  width: 78%;
+  aspect-ratio: 1;
+  background: radial-gradient(circle, #f6d4ce50, transparent 68%);
+}
+
+.hobby-tile--photography {
+  --hobby-accent: #f2c4cb;
+  background: linear-gradient(145deg, #654653, #302830 74%);
+}
+
+.hobby-tile--graphics {
+  --hobby-accent: #d5c5eb;
+  background: linear-gradient(145deg, #514764, #292631 74%);
+}
+
+.hobby-tile--graphics::before {
+  background: radial-gradient(circle at 40% 35%, #e0c9f2bf, #a795d94a 58%, transparent 74%);
+}
+
+.hobby-tile__art {
+  position: absolute;
+  top: 22px;
+  right: 20px;
+  display: grid;
+  width: clamp(105px, 16vw, 190px);
+  aspect-ratio: 1;
+  place-items: center;
+  color: #fff9;
+  opacity: .66;
+  transform: rotate(-8deg);
+  transition: transform 240ms ease, opacity 240ms ease;
+}
+
+.hobby-tile__art svg {
+  width: 100%;
+  height: 100%;
+  stroke-width: .8;
+}
+
+.hobby-tile__title {
+  max-width: calc(100% - 40px);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(32px, 4.6vw, 56px);
+  letter-spacing: -.055em;
+  line-height: 1.04;
+}
+
+.hobby-tile__arrow {
+  position: absolute;
+  right: 22px;
+  bottom: 24px;
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1px solid #ffffff70;
+  border-radius: 50%;
+  background: #ffffff15;
+  color: var(--hobby-accent);
+  font-size: 19px;
+  transition: color 180ms ease, background 180ms ease;
+}
+
+.hobby-tile:hover {
+  transform: translateY(-3px);
+  border-color: var(--hobby-accent);
+  box-shadow: 0 14px 32px #0003;
+}
+
+.hobby-tile:hover::before {
+  transform: scale(1.07);
+}
+
+.hobby-tile:hover .hobby-tile__art {
+  opacity: .82;
+  transform: rotate(0) scale(1.04);
+}
+
+.hobby-tile:hover .hobby-tile__arrow {
+  background: var(--hobby-accent);
+  color: #28232b;
+}
+
+.hobby-tile:focus-visible {
+  outline: 2px solid var(--hobby-accent);
+  outline-offset: 4px;
+}
+
+@media (max-width: 650px) {
+  .hobby-tile {
+    min-height: 230px;
+    border-radius: 22px;
+  }
+
+  .hobby-tile__art {
+    top: 17px;
+    right: 16px;
+    width: 125px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hobby-tile,
+  .hobby-tile::before,
+  .hobby-tile::after,
+  .hobby-tile__art,
+  .hobby-tile__arrow {
+    transition: none;
+  }
+}

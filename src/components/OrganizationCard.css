@@ -1,0 +1,63 @@
+.organization-card {
+  position: relative;
+  display: flex;
+  min-height: 154px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 22px;
+  padding: 22px;
+  border: 1px solid #403641;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #2b252e, #231f26);
+  color: #f4eee8;
+  text-decoration: none;
+  transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+}
+
+.organization-card:hover {
+  transform: translateY(-2px);
+  border-color: #9b7186;
+  background: #302832;
+}
+
+.organization-card:focus-visible {
+  outline: 2px solid #eab1be;
+  outline-offset: 3px;
+}
+
+.organization-card__name {
+  max-width: calc(100% - 28px);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 23px;
+  line-height: 1.16;
+}
+
+.organization-card__categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.organization-card__tag {
+  padding: 4px 9px;
+  border: 1px solid #806175;
+  border-radius: 999px;
+  color: #e9c1cf;
+  font-size: 11px;
+  line-height: 1.2;
+}
+
+.organization-card__arrow {
+  position: absolute;
+  top: 19px;
+  right: 19px;
+  color: #eab1be;
+  font-size: 17px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .organization-card {
+    transition: none;
+  }
+}

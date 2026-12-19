@@ -11,7 +11,7 @@ export default function Photography() {
     window.scrollTo(0, 0);
     return mountPhotography(host.current, {
       slug: collection,
-      navigate: slug => navigate(`/photography${slug ? `/${slug}` : ''}`),
+      navigate: slug => navigate(`/hobbies/photography${slug ? `/${slug}` : ''}`),
     });
   }, [collection, navigate]);
   return <div ref={host} />;

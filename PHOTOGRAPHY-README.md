@@ -1,6 +1,6 @@
 # Photography — Minimal editorial design
 
-This update keeps the existing React/Vite project and five portfolio destinations. Only Photography and the shared navigation have been designed; the other pages retain their original placeholder descriptions. A small photography entry link was added to Home.
+The public portfolio uses React/Vite and a four-item main navigation. Photography lives under Hobbies; its collection names, gallery renderer, styling, and modal interactions remain in the existing files.
 
 ## Run locally
 
@@ -11,7 +11,7 @@ npm install
 npm run dev
 ```
 
-Production build: `npm run build`. Deploy the generated `dist` directory through your GitHub Pages build/deployment workflow. The project uses `HashRouter` so deep gallery links work on static GitHub Pages without rewrite rules. This changes the page URLs to `/#/photography`, `/#/photography/birds`, etc.
+Production build: `npm run build`. GitHub Pages deploys the generated `dist` directory through the existing workflow. `HashRouter` keeps deep gallery links working without server rewrite rules. Current URLs are `/#/hobbies/photography`, `/#/hobbies/photography/birds`, etc.; previous `/#/photography` links redirect to the new location.
 
 ## Add your real photos
 
@@ -28,12 +28,12 @@ The collection tile uses the first image in a collection. All counts update auto
 Demo URLs point to external Unsplash sample visuals; not verified in this environment and some may be unavailable. Illustrative offline fallbacks are deliberately labeled DEMO ARTWORK. The sample titles and captions are not claims about your own photography. Do not publish the demos as your own work. Replace all of them before deploying your portfolio.
 
 ## Structure
-- `src/Photography.jsx`: React route adapter
+- `src/Photography.jsx`: React route adapter at `/hobbies/photography`
 - `src/photographyView.js`: collection/gallery markup, native dialog and interaction logic
 - `src/photographyData.js`: collections and photo data
 - `src/photography.css`: photography visual design
 - `src/Layout.jsx` / `src/Layout.css`: shared responsive sidebar and mobile navigation
-- `src/App.jsx`: routes and existing placeholder pages
+- `src/App.jsx`: hash routes and legacy redirects
 
 ## Testing
 Standalone HTML uses the same photography data, rendering logic and CSS. Browser checks exercised all five collections, horizontal scrolling, gallery grid, next/previous via arrow keys, Escape, backdrop and X closing, mobile layout and back navigation. React build could not be run here because npm dependencies were not cached and network installation was unavailable. Run `npm install`, `npm run lint`, and `npm run build` on your machine before deployment.
