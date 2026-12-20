@@ -44,10 +44,16 @@ Supabase will hold structured content and provider-neutral media references. Goo
 - Supabase stores structured data and metadata; Google Drive remains the file provider. Portfolio content references logical media UUIDs, while private physical-file rows hold provider/account identifiers. Storage monitoring compares portfolio file totals with provider-reported usage and uses approved warning levels of 70%, 85%, and 95%.
 - These remain design documents, not implemented schema. Tables, SQL, RLS policies, migrations, projects/accounts, upload processing, and provider credentials remain pending later approved steps.
 
+## Phase 2.4C development environment and project connection
+
+- The owner created `portfolio-dev` for development and confirmed its Free plan, Nano compute, and exclusive development purpose. Authenticated CLI project listing verified the name, reference `sgtjdnmljdtulxlynypz`, West EU (Ireland) region `eu-west-1`, and healthy status. Supabase labels the primary branch `Production`; it is this development project's branch label, not a separate production portfolio project.
+- Supabase CLI 3.7.0 is installed locally as a dev dependency. `supabase/config.jsonc` was generated and validated with Supabase Storage and seed loading disabled. The owner authenticated, and this checkout is linked to the confirmed project. A read-only remote migration-history query succeeded and returned no migrations.
+- No migration files, database tables, or remote database objects were created or changed. `npm audit` reported zero vulnerabilities. Three transitive dependencies still declare Node.js 22 or later while this environment has Node.js 20.20.1; the hosted CLI checks nevertheless succeeded. See `docs/SUPABASE_SETUP.md` for evidence and remaining limitations.
+
 ## GitHub Pages compatibility
 
 The repository is the `NikiniBandara.github.io` user site, which is served at the domain root. Hash routing keeps page navigation client-side. Keep the current Pages workflow and avoid changing its branch trigger without explicit deployment planning. Legacy links are handled in `src/App.jsx`.
 
 ## Boundaries and deferred work
 
-Phase 1 added no Supabase connection, database schema, RLS policies, authentication flow, API, Google Drive integration, image upload, cache configuration, or CMS. Steps 2.2 and 2.3 added requirements, a proposed logical data design, and formal diagrams in documentation only; they created no schema or integrations. The public site uses the existing GitHub Pages deployment. Supabase and backend directories remain reserved and documented only; no credentials or environment values are required yet.
+Phase 1 added no Supabase schema, RLS policies, authentication flow, API, Google Drive integration, image upload, cache configuration, or CMS. Step 2.4 established the hosted development project, local CLI configuration, authenticated project link, and read-only remote connectivity verification. Database tables and migrations, Google Drive integration, and Workers remain pending later approved steps. The public site uses the existing GitHub Pages deployment.

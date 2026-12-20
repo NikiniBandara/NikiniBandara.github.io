@@ -84,7 +84,7 @@ Future behavior includes secure admin-only authentication with no public registr
 | Phase | Status | Notes |
 | --- | --- | --- |
 | 1 — Existing project foundation and navigation | Completed | The owner manually verified the deployed website and confirmed the contextual navigation improvements work. See `PHASE_01_REPORT.md`. |
-| 2 — Supabase database schema and security policies | In Progress | Steps 2.1–2.3 are documentation/design work and complete. Step 2.4 is pending; no database implementation has started. |
+| 2 — Supabase database schema and security policies | In Progress | Steps 2.1–2.4 are complete, including authenticated linking and read-only remote migration-history verification. No database implementation has started. |
 
 Complete and review each Phase 2 step in order. Do not begin a pending step until the previous step has been reviewed and approved.
 
@@ -101,7 +101,7 @@ Completed. The current public site remains React + Vite on GitHub Pages. No back
 | 2.1 | Finalize Phase 1 documentation | Completed |
 | 2.2 | Database requirements and entity design | Completed |
 | 2.3 | Entity relationship diagram | Completed |
-| 2.4 | Supabase project and development environment | Pending |
+| 2.4 | Supabase project and development environment | Completed |
 | 2.5 | Core database tables and utility functions | Pending |
 | 2.6 | Home and website settings tables | Pending |
 | 2.7 | Shared media library and storage tables | Pending |
@@ -115,7 +115,15 @@ Completed. The current public site remains React + Vite on GitHub Pages. No back
 | 2.15 | Database migration execution and security testing | Pending |
 | 2.16 | Final documentation and Phase 2 completion | Pending |
 
-Track implementation, decisions, verification, and blockers in `PHASE_02_REPORT.md`. Steps 2.1–2.3 updated documentation only; Steps 2.2 and 2.3 created the requirements, entity design, and formal ERD documentation. No SQL, database tables, or external accounts were created. Step 2.4 is pending approval.
+#### Step 2.4 subtasks
+
+| Substep | Scope | Status |
+| --- | --- | --- |
+| 2.4A | Inspect local tools, compare local/hosted development, prepare safe repository guidance | Completed |
+| 2.4B | Owner-created development project and project details | Completed (owner-created; project name, reference, region, and healthy status verified through CLI) |
+| 2.4C | Install project-local CLI, initialize config, authenticate, link, and verify read-only connection | Completed |
+
+Track implementation, decisions, verification, and blockers in `PHASE_02_REPORT.md`. The owner completed CLI authentication and explicitly authorized linking only the confirmed `portfolio-dev` reference. The linked project's remote migration history was queried successfully and is empty. No SQL, migration, or database tables have been created. Step 2.5 remains pending approval.
 
 ### Later phases
 

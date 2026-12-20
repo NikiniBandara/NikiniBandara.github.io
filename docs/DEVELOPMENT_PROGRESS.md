@@ -53,7 +53,7 @@ Phase 1 is **Completed** based on the owner's manual confirmation of the deploye
 | 2.1 | Finalize Phase 1 documentation | Completed |
 | 2.2 | Database requirements and entity design | Completed |
 | 2.3 | Entity relationship diagram | Completed |
-| 2.4 | Supabase project and development environment | Pending |
+| 2.4 | Supabase project and development environment | Completed |
 | 2.5 | Core database tables and utility functions | Pending |
 | 2.6 | Home and website settings tables | Pending |
 | 2.7 | Shared media library and storage tables | Pending |
@@ -67,4 +67,4 @@ Phase 1 is **Completed** based on the owner's manual confirmation of the deploye
 | 2.15 | Database migration execution and security testing | Pending |
 | 2.16 | Final documentation and Phase 2 completion | Pending |
 
-Phase 2 is **In Progress**; Steps 2.1–2.3 are complete as documentation/design work. Step 2.4 is pending approval. No SQL, database tables, or external connections have been created. Track decisions and evidence in `PHASE_02_REPORT.md`.
+Phase 2 is **In Progress**. Step 2.4 is **Completed**: Supabase CLI 3.7.0 is installed as a project-local dev dependency, the config was initialized and validated, the owner authenticated the CLI, and the checkout was linked to `portfolio-dev` reference `sgtjdnmljdtulxlynypz`. CLI verification confirmed the project name, region `eu-west-1`, healthy status, remote connectivity, and an empty migration history. The owner reports the Free plan and Nano compute and designates the project exclusively for development; Supabase labels its primary branch `Production`. No remote database objects were changed and Step 2.5 has not started. `npm audit` reported zero vulnerabilities. The CLI's three transitive Node 22 engine warnings remain recorded. See `PHASE_02_REPORT.md` and `SUPABASE_SETUP.md`.
