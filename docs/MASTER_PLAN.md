@@ -79,10 +79,46 @@ Portfolio Studio will include Dashboard, Home Management, Software Projects, Com
 
 Future behavior includes secure admin-only authentication with no public registration; CRUD; draft, published, and archived states; bulk photo uploads; original quality retention; automatic thumbnails; captions and alt text; collection management; duplicate detection; shared media; multiple organization categories; storage monitoring; pagination and lazy loading; secure image delivery; backups and recovery; audit logs; and future provider migration.
 
+## Current phase status
+
+| Phase | Status | Notes |
+| --- | --- | --- |
+| 1 — Existing project foundation and navigation | Completed | The owner manually verified the deployed website and confirmed the contextual navigation improvements work. See `PHASE_01_REPORT.md`. |
+| 2 — Supabase database schema and security policies | In Progress | Steps 2.1–2.3 are documentation/design work and complete. Step 2.4 is pending; no database implementation has started. |
+
+Complete and review each Phase 2 step in order. Do not begin a pending step until the previous step has been reviewed and approved.
+
 ## Development phases
 
-1. Existing project audit, restructuring, and navigation.
-2. Supabase database schema and security policies.
+### Phase 1 — Existing project audit, restructuring, and navigation
+
+Completed. The current public site remains React + Vite on GitHub Pages. No backend or dynamic content integration was added.
+
+### Phase 2 — Supabase database schema and security policies
+
+| Step | Scope | Status |
+| --- | --- | --- |
+| 2.1 | Finalize Phase 1 documentation | Completed |
+| 2.2 | Database requirements and entity design | Completed |
+| 2.3 | Entity relationship diagram | Completed |
+| 2.4 | Supabase project and development environment | Pending |
+| 2.5 | Core database tables and utility functions | Pending |
+| 2.6 | Home and website settings tables | Pending |
+| 2.7 | Shared media library and storage tables | Pending |
+| 2.8 | Software Projects tables | Pending |
+| 2.9 | Community Service, Clubs & Societies tables | Pending |
+| 2.10 | Hobbies, Photography and Graphics tables | Pending |
+| 2.11 | Administrator permissions | Pending |
+| 2.12 | Row Level Security and publication policies | Pending |
+| 2.13 | Audit logs and data protection | Pending |
+| 2.14 | Indexes and query optimization | Pending |
+| 2.15 | Database migration execution and security testing | Pending |
+| 2.16 | Final documentation and Phase 2 completion | Pending |
+
+Track implementation, decisions, verification, and blockers in `PHASE_02_REPORT.md`. Steps 2.1–2.3 updated documentation only; Steps 2.2 and 2.3 created the requirements, entity design, and formal ERD documentation. No SQL, database tables, or external accounts were created. Step 2.4 is pending approval.
+
+### Later phases
+
 3. Google Drive API and OAuth integration.
 4. Cloudflare Workers backend API.
 5. Secure admin authentication.
@@ -102,4 +138,4 @@ Future behavior includes secure admin-only authentication with no public registr
 19. Full system testing.
 20. Future scalability preparation.
 
-This repository change covers Phase 1 only. No backend, database, credentials, deployment, or external account setup is included.
+Later phases remain pending until Phase 2 and each preceding phase are approved.

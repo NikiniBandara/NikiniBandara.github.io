@@ -4,8 +4,8 @@ Status values: **Pending**, **In Progress**, **Completed**, **Blocked**.
 
 | Phase | Scope | Status |
 | --- | --- | --- |
-| 1 | Existing project audit, restructuring, navigation, and manual verification | In Progress |
-| 2 | Supabase schema and security policies | Pending |
+| 1 | Existing project audit, restructuring, navigation, and manual verification | Completed |
+| 2 | Supabase schema and security policies | In Progress |
 | 3 | Google Drive API and OAuth integration | Pending |
 | 4 | Cloudflare Workers API | Pending |
 | 5 | Secure admin authentication | Pending |
@@ -25,33 +25,46 @@ Status values: **Pending**, **In Progress**, **Completed**, **Blocked**.
 | 19 | Full system testing | Pending |
 | 20 | Future scalability preparation | Pending |
 
-## Phase 1B navigation verification
+## Phase 1 completion verification
 
 | Check | Result | Evidence |
 | --- | --- | --- |
 | Route and page inventory | Passed | Source audit of `src/App.jsx`, `src/Layout.jsx`, `src/Photography.jsx`, page components, cards, and photography renderer. |
 | Four approved main navigation tabs and order | Passed | Source inspection of the shared `Layout` navigation data. |
-| Photography collection landing uses shared layout | Passed | Collection landing renders in `Layout`; Hobbies is active and a parent link returns to Hobbies. |
-| Immersive collection gallery exit | Passed | Collection detail keeps its standalone full-width presentation and has an explicit Photography return link. |
-| Parent destinations on existing nested pages | Passed | Explicit links added for Photography → Hobbies, Graphics → Hobbies, and organization details → Community Service, Clubs & Societies; collection galleries link to Photography. |
-| Nested active navigation state | Passed by source inspection | Shared `NavLink` parent matching activates Hobbies and the combined Community tab on their nested routes. The immersive gallery route intentionally omits the full nav under the minimal-navigation exception. |
-| Build | Passed | `npm run build` after navigation changes. |
-| Lint | Passed | `npm run lint` after navigation changes. |
-| Browser interaction, keyboard, direct refresh, back/forward | Not Tested | User will manually verify the live site; browser automation was explicitly excluded for this pass. |
-| Responsive viewport checks | Not Tested | User will manually verify at 320, 375, 390, 768, 1024, 1440, and 1920 px. |
-| Console and network checks | Not Tested | No browser session was used for this pass. |
-| Automated test suite | Not Tested | No `test` script or test framework is configured. |
-| Dependency audit | Passed | `npm audit` and `npm audit --omit=dev` reported zero vulnerabilities after compatible lockfile updates. |
+| Photography collection landing and parent link | Passed | Collection landing uses `Layout`; Hobbies is active and a link returns to Hobbies. |
+| Immersive collection gallery exit | Passed | Collection detail retains standalone full-width presentation and has an explicit Photography return link. |
+| Parent destinations on existing nested pages | Passed | Photography → Hobbies, Graphics → Hobbies, organization details → Community Service, Clubs & Societies, and collection galleries → Photography. |
+| Nested active navigation state | Passed by source inspection | Shared `NavLink` parent matching activates Hobbies and the combined Community tab. Immersive galleries use the permitted minimal-navigation exception. |
+| Production build | Passed | Last recorded `npm run build` after navigation changes; Vite 8.4.4 transformed 50 modules. Not rerun during documentation-only Step 2.1. |
+| Lint | Passed | Last recorded `npm run lint` after navigation changes. Not rerun during documentation-only Step 2.1. |
+| Deployed contextual navigation | Passed by owner confirmation | Owner reports manual verification of the deployed website and confirms all contextual navigation improvements work correctly (2026-12-19). |
+| Keyboard, direct refresh, back/forward, and exact viewport checks | Not separately recorded | The owner confirmed contextual navigation; individual checks outside that confirmation are not claimed here. |
+| Console and network checks | Not recorded | No console/network result was provided for the manual verification. |
+| Automated test suite | Not tested | The project has no `test` script or configured test framework. |
+| Latest recorded dependency audit | Passed at last successful recorded run | `npm audit` and `npm audit --omit=dev` each reported zero vulnerabilities after compatible lockfile updates. Execution date was not recorded. The Step 2.1 refresh attempt could not reach `registry.npmjs.org` because DNS resolution failed, so current advisory data could not be refreshed. |
+| Production deployment | Owner-confirmed live site | Public site: [nikinibandara.github.io](https://nikinibandara.github.io). Existing GitHub Pages workflow deploys on pushes to `main`; no deployment was run in Step 2.1. |
 
-Phase 1 remains **In Progress** until the user confirms the live website navigation works. No Phase 2 work has started.
+Phase 1 is **Completed** based on the owner's manual confirmation of the deployed contextual navigation. No database implementation or Step 2.2 work has started.
 
-## Manual live-site checklist
+## Phase 2 incremental steps
 
-- Confirm Home, Software Projects, Community Service, Clubs & Societies, and Hobbies appear in that exact order; the full labels fit and active states follow nested routes.
-- Open Photography from Hobbies. Confirm the shared navigation remains visible, Hobbies is active, and the Hobbies parent link returns to the tile page.
-- Open each existing photography collection. Confirm the standalone gallery stays immersive and its back link returns to Photography; then confirm Hobbies navigation is available on the collection page. Test thumbnails, captions, scrolling, popup open/close, outside click, and Escape.
-- Open Graphics from Hobbies and use its Hobbies parent link.
-- Open each organization card and use its parent link to return to the combined section.
-- Use Tab and Enter to navigate the main tabs, cards, parent links, and gallery controls.
-- Check the desktop and mobile layouts, including the fixed mobile navigation, without horizontal page overflow.
-- Open the legacy hashes `/#/photography`, `/#/photography/birds`, `/#/graphics`, `/#/extra`, and `/#/projects`; confirm redirects preserve the intended destination and collection slug.
+| Step | Scope | Status |
+| --- | --- | --- |
+| 2.1 | Finalize Phase 1 documentation | Completed |
+| 2.2 | Database requirements and entity design | Completed |
+| 2.3 | Entity relationship diagram | Completed |
+| 2.4 | Supabase project and development environment | Pending |
+| 2.5 | Core database tables and utility functions | Pending |
+| 2.6 | Home and website settings tables | Pending |
+| 2.7 | Shared media library and storage tables | Pending |
+| 2.8 | Software Projects tables | Pending |
+| 2.9 | Community Service, Clubs & Societies tables | Pending |
+| 2.10 | Hobbies, Photography and Graphics tables | Pending |
+| 2.11 | Administrator permissions | Pending |
+| 2.12 | Row Level Security and publication policies | Pending |
+| 2.13 | Audit logs and data protection | Pending |
+| 2.14 | Indexes and query optimization | Pending |
+| 2.15 | Database migration execution and security testing | Pending |
+| 2.16 | Final documentation and Phase 2 completion | Pending |
+
+Phase 2 is **In Progress**; Steps 2.1–2.3 are complete as documentation/design work. Step 2.4 is pending approval. No SQL, database tables, or external connections have been created. Track decisions and evidence in `PHASE_02_REPORT.md`.

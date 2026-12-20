@@ -9,8 +9,8 @@
 - No individual software project, organization project/event, or Graphics collection detail routes exist in the current application. None were added just to provide navigation.
 - The repository originally contained remote Unsplash demo image URLs plus generated SVG fallbacks, but no local photography files. The gallery source includes the collection tiles, gallery grid, photo captions, dialog, keyboard controls, and responsive styles.
 - The root `.github/workflows/deploy.yml` and `vite.config.js` remain unchanged.
-- On this pass the worktree was clean on `main`. The local `dynamic-portfolio` branch shared its base. Fetching found two newer README-only commits on `origin/main` (the Live Website section); `dynamic-portfolio` was fast-forwarded to include them. No README content was overwritten.
-- At the end of this pass, local `dynamic-portfolio` is based on current `origin/main` and is two commits ahead of `origin/dynamic-portfolio`; those commits remain local and were not pushed.
+- During the navigation implementation, `dynamic-portfolio` was synchronized with the README updates from `main`; the README content was preserved.
+- At Step 2.1, `git fetch origin` confirmed `dynamic-portfolio`, `main`, `origin/main`, and `origin/dynamic-portfolio` at `0eeba4f` (`fix: improve contextual navigation across portfolio pages`). The worktree was clean before documentation edits. No merge or rebase was needed in Step 2.1.
 
 ## Baseline checks
 
@@ -84,12 +84,14 @@ Legacy routes remain in `src/App.jsx`: `/projects`, `/extra`, `/graphics`, `/pho
 | Lint | Passed | `npm run lint` after navigation changes. |
 | Automated tests | Not Tested | No `test` script or test framework exists. |
 | Route/link source review | Passed | Inspected the route map, all page components, main navigation data, and parent-link targets. This is source inspection, not browser interaction. |
-| Live browser, keyboard, history, and viewport checks | Not Tested | User explicitly asked not to use Computer Use. Manual live-site confirmation remains pending. |
-| Browser console/network checks | Not Tested | No browser was opened for this pass. |
-| Full dependency audit | Passed | After applying non-forced `npm audit fix`, `npm audit` reported 0 vulnerabilities. |
-| Production dependency audit | Passed | `npm audit --omit=dev` reported 0 vulnerabilities. |
+| Manual deployed contextual-navigation verification | Passed by owner confirmation | Owner manually verified the deployed site and confirmed all contextual navigation improvements work (2026-12-19). |
+| Keyboard, direct refresh, back/forward, and exact viewport checks | Not separately recorded | The owner's confirmation covers contextual navigation; no additional individual results are claimed. |
+| Browser console/network checks | Not recorded | No console/network result was provided. |
+| Full dependency audit | Passed at last successful recorded run | `npm audit` reported 0 vulnerabilities after the compatible lockfile update; execution date was not recorded. |
+| Production dependency audit | Passed at last successful recorded run | `npm audit --omit=dev` reported 0 vulnerabilities; execution date was not recorded. |
+| Step 2.1 audit refresh | Not completed | Both audit commands were attempted read-only on 2026-12-19, but registry DNS resolution failed for `registry.npmjs.org`; current advisory data could not be checked. |
 | Dependency manifests | Passed | Security remediation updated `package-lock.json` only; top-level declared versions in `package.json` were not changed. |
-| GitHub Pages | Passed by configuration review | Existing root-hosted user site and hash routes remain; the Pages workflow and Vite config were not changed. Live deployment was not tested. |
+| Production deployment | Owner-confirmed live site | Public site: [nikinibandara.github.io](https://nikinibandara.github.io). Existing workflow deploys on pushes to `main`; owner confirmed the contextual navigation is present and works on the deployed site. No deployment was run in Step 2.1. |
 
 ### Dependency audit details
 
@@ -103,20 +105,14 @@ The install printed `EBADENGINE` warnings for some transitive ESLint cache packa
 
 No testing framework was added. For future automation, use Vitest with React Testing Library for shared navigation, active-state, parent-link, and redirect rendering tests. Add Playwright later for direct hash-route loads, back/forward behavior, modal interactions, and responsive viewport checks. Keep the current gallery modal interaction behavior represented in those tests.
 
-## Remaining limitations and manual confirmation checklist
+## Phase 1 closure and remaining limitations
 
-Phase 1 remains **In Progress** until the user checks the live website. On the live site:
+Phase 1 is **Completed** based on the owner's manual confirmation that the deployed website's contextual navigation improvements work. This records the owner's verification; it does not imply independent browser automation by the development agent.
 
-- Visit Photography from Hobbies; confirm the four main tabs appear, Hobbies is active, and the Hobbies parent link is visible.
-- Use the Hobbies parent link to return to the two hobby tiles.
-- Open every photography collection; confirm the full-width gallery remains immersive and use the “Photography” return link. Confirm the Hobbies tab is available after returning to the collection page.
-- Verify collection scrolling, gallery photos/captions, three-column desktop layout, popup close button, outside click, Escape, and mobile layout.
-- Visit Graphics and return using its Hobbies link.
-- Visit an organization detail page and return using the full combined-section label.
-- Use keyboard Tab and Enter on main navigation, parent links, cards, and gallery controls.
-- Test legacy hashes for Photography, Graphics, Extra Curricular, and Software Projects; confirm paths/collection slugs resolve.
-- Check the listed viewport widths in `DEVELOPMENT_PROGRESS.md`; review console and network status in the browser.
+The following checks remain undocumented or were not completed in Step 2.1: exact viewport measurements, keyboard traversal, direct-refresh and browser-history cases, console/network inspection, and photo-dialog interactions. The project has no automated test framework. These are recorded limitations and were not represented as passing results.
 
-## Recommended next step
+The latest previously successful dependency audits each reported zero vulnerabilities, but their execution date is absent from the inherited report. A Step 2.1 refresh could not contact the npm registry because DNS resolution failed. Current advisory status therefore remains unverified in this step.
 
-Manually verify the navigation changes on the deployed site and report any remaining issue. Do not begin Phase 2 until the user approves Phase 1 completion.
+The site is published at [nikinibandara.github.io](https://nikinibandara.github.io) through the existing GitHub Pages workflow, which deploys on pushes to `main`. No deployment was initiated as part of documentation finalization.
+
+Phase 2 is **In Progress** with Step 2.1 completed. Step 2.2 has not started and requires approval.
